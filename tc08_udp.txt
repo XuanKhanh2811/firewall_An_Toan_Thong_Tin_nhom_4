@@ -1,0 +1,9 @@
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-18 09:26 UTC
+Nmap scan report for 10.10.2.10
+Host is up.
+
+PORT    STATE         SERVICE
+53/udp  open|filtered domain
+161/udp open|filtered snmp
+
+Nmap done: 1 IP address (1 host up) scanned in 15.07 seconds

@@ -1,0 +1,102 @@
+# Tác giả: Bùi Xuân Khánh (MSSV: 3120224073 - TV1: Nhóm trưởng) - Đề tài ĐT24
+# Mô tả: Hạ tầng mạng 3 vùng (Internet, DMZ, LAN) và Firewall trung tâm
+
+services:
+  fw-router:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: fw-router
+    container_name: fw-router
+    hostname: fw-router
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      - net.ipv4.ip_forward=1
+    volumes:
+      - ../config:/config:ro
+      - ../evidence:/evidence
+    networks:
+      net_01_internet:
+        ipv4_address: 10.10.1.254
+      net_02_dmz:
+        ipv4_address: 10.10.2.254
+      net_03_lan:
+        ipv4_address: 10.10.3.254
+
+  ext-client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: client
+    container_name: ext-client
+    hostname: ext-client
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      net_01_internet:
+        ipv4_address: 10.10.1.10
+
+  dmz-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dmz-web
+    container_name: dmz-web
+    hostname: dmz-web
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ../data/index.html:/usr/share/nginx/html/index.html:ro
+      - ../data/demo_keys:/etc/nginx/demo_keys:ro
+      - ../config/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      net_02_dmz:
+        ipv4_address: 10.10.2.10
+
+  lan-admin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: client
+    container_name: lan-admin
+    hostname: lan-admin
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      net_03_lan:
+        ipv4_address: 10.10.3.10
+
+  lan-db:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: lan-db
+    container_name: lan-db
+    hostname: lan-db
+    cap_add:
+      - NET_ADMIN
+    networks:
+      net_03_lan:
+        ipv4_address: 10.10.3.20
+
+networks:
+  net_01_internet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.1.0/24
+  net_02_dmz:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.2.0/24
+  net_03_lan:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.3.0/24

@@ -1,0 +1,6 @@
+tcp      6 3 CLOSE src=10.10.3.10 dst=10.10.2.10 sport=46546 dport=443 src=10.10.2.10 dst=10.10.3.10 sport=443 dport=46546 mark=0 use=1
+tcp      6 3 CLOSE src=10.10.3.10 dst=10.10.2.10 sport=46546 dport=80 src=10.10.2.10 dst=10.10.3.10 sport=80 dport=46546 mark=0 use=1
+tcp      6 431997 ESTABLISHED src=10.10.2.10 dst=10.10.3.20 sport=54994 dport=5432 src=10.10.3.20 dst=10.10.2.10 sport=5432 dport=54994 [ASSURED] mark=0 use=1
+tcp      6 86 TIME_WAIT src=10.10.1.10 dst=10.10.2.10 sport=52166 dport=443 src=10.10.2.10 dst=10.10.1.10 sport=443 dport=52166 [ASSURED] mark=0 use=1
+tcp      6 86 TIME_WAIT src=10.10.1.10 dst=10.10.2.10 sport=39582 dport=80 src=10.10.2.10 dst=10.10.1.10 sport=80 dport=39582 [ASSURED] mark=0 use=1
+tcp      6 3 CLOSE src=10.10.3.10 dst=10.10.2.10 sport=46546 dport=22 src=10.10.2.10 dst=10.10.3.10 sport=22 dport=46546 mark=0 use=1
